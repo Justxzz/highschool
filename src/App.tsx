@@ -12,6 +12,16 @@ const tracks = [
   { title: "烂片剧情", artist: "LBI", mood: "Chinese", duration: "YouTube", youtubeId: "n49Zi0fIGlA", color: "from-fuchsia-300/30 via-purple-400/10 to-transparent" },
   { title: "沦陷（Sink Into）", artist: "JuggShots_RADI8", mood: "Chinese", duration: "YouTube", youtubeId: "OPN92RL6tBY", color: "from-sky-300/30 via-violet-400/10 to-transparent" },
   { title: "苦茶子", artist: "Starling8", mood: "Chinese", duration: "YouTube", youtubeId: "FrIbGkDKsH8", color: "from-lime-300/30 via-amber-400/10 to-transparent" },
+  { title: "เพลงนี้ผมเขียนให้เธอ", artist: "Ponderingbaby", mood: "Thai", duration: "YouTube", youtubeId: "yiUSvbDRR4o", color: "from-rose-300/30 via-purple-400/10 to-transparent" },
+  { title: "อีกแล้ว (ft. Jigsaw)", artist: "MEYOU", mood: "Thai", duration: "YouTube", youtubeId: "_t0OKDaZLUw", color: "from-amber-300/30 via-orange-400/10 to-transparent" },
+  { title: "ไม่รักดีกว่า", artist: "Z9", mood: "Thai", duration: "YouTube", youtubeId: "RrWFlqoWIHY", color: "from-sky-300/30 via-blue-400/10 to-transparent" },
+  { title: "ดาวตก (Wish)", artist: "WANYAi feat. Z9", mood: "Thai", duration: "YouTube", youtubeId: "FbrH6dDPERI", color: "from-indigo-300/30 via-violet-400/10 to-transparent" },
+  { title: "นิโคติน (Nicotine)", artist: "Mirrr", mood: "Thai", duration: "YouTube", youtubeId: "UZArRYkAQzw", color: "from-fuchsia-300/30 via-pink-400/10 to-transparent" },
+  { title: "ที่สุดเลย", artist: "RIFLE x SARAN", mood: "Thai", duration: "YouTube", youtubeId: "qzlm6w6ajj8", color: "from-emerald-300/30 via-teal-400/10 to-transparent" },
+  { title: "อิจฉา", artist: "MEYOU", mood: "Thai", duration: "YouTube", youtubeId: "iNUmCIOBs04", color: "from-yellow-300/30 via-amber-400/10 to-transparent" },
+  { title: "ทางของฝุ่น (Dust)", artist: "Atom ชนกันต์", mood: "Thai", duration: "YouTube", youtubeId: "EEocnHtllJ8", color: "from-zinc-300/30 via-slate-400/10 to-transparent" },
+  { title: "PLEASE", artist: "Atom ชนกันต์", mood: "Thai", duration: "YouTube", youtubeId: "GYpzzbVRrsk", color: "from-cyan-300/30 via-sky-400/10 to-transparent" },
+  { title: "ไม่ได้เลวขนาดนั้น", artist: "PORZAX", mood: "Thai", duration: "YouTube", youtubeId: "pTQiOMm_53Y", color: "from-lime-300/30 via-green-400/10 to-transparent" },
 ]
 
 function MusicPage() {
