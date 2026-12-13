@@ -13,7 +13,7 @@
     background: linear-gradient(
         180deg,
         color-mix(in oklch, var(--foreground) 98%, transparent) 0%,
-        color-mix(in oklch, var(--foreground) 62%, transparent) 100%
+        color-mix(in oklch, var(--foreground) 18%, transparent) 100%
     );
     background-clip: text;
     -webkit-background-clip: text;
