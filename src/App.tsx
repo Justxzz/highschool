@@ -140,8 +140,8 @@ function AboutPage() {
         </header>
 
         <section className="grid gap-5 lg:grid-cols-[1.05fr_0.95fr]">
-          <article className="relative flex min-h-[360px] flex-col justify-between overflow-hidden rounded-[2rem] border border-border/70 bg-background/55 p-7 shadow-2xl backdrop-blur-xl md:p-10">
-            <div className="pointer-events-none absolute inset-x-0 bottom-0 select-none whitespace-nowrap text-center text-[clamp(3.5rem,12vw,7rem)] leading-none font-black tracking-[-0.08em] text-foreground/[0.08]">TONKLA</div>
+          <article className="@container relative flex min-h-[360px] flex-col justify-between overflow-hidden rounded-[2rem] border border-border/70 bg-background/55 p-7 shadow-2xl backdrop-blur-xl md:p-10">
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 select-none whitespace-nowrap text-center text-[min(24cqw,10rem)] leading-none font-black tracking-[-0.08em] text-foreground/[0.05]">TONKLA</div>
             <div className="relative flex items-center gap-4">
               <div className="grid h-16 w-16 place-items-center rounded-2xl border border-foreground/15 bg-gradient-to-br from-foreground/15 to-foreground/[0.02] text-xl font-black tracking-tight text-foreground shadow-xl">NB</div>
               <div><p className="text-[10px] font-bold tracking-[0.25em] text-muted-foreground uppercase">The person behind the page</p><p className="mt-1 text-sm text-muted-foreground">TONKLA</p></div>
