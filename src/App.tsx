@@ -2,7 +2,7 @@ import { CinematicFooter } from "@/components/ui/motion-footer"
 import { useEffect, useRef, useState } from "react"
 import CanvasText from "@/components/ui/canvas-text"
 import Formations, { type FormationCard } from "@/components/ui/gallery-morph"
-import { Bell, House, Search, Settings, UserRound } from "lucide-react"
+import { Gamepad2, Handshake, House, Music2, UserRound } from "lucide-react"
 
 const tracks = [
   { title: "小孩", artist: "蒋孜怡", mood: "Chinese", duration: "YouTube", youtubeId: "V_8AHsblHg0", color: "from-rose-300/30 via-orange-400/10 to-transparent" },
@@ -41,10 +41,10 @@ function PageIconBar() {
   return (
     <nav aria-label="Page shortcuts" className="absolute top-6 right-6 z-30 flex h-14 items-center gap-1 rounded-full border border-foreground/10 bg-background/70 px-3 shadow-xl backdrop-blur-xl sm:right-8 sm:top-8 sm:h-16 sm:gap-2 sm:px-4">
       <a href={import.meta.env.BASE_URL} aria-label="Home" title="Home" className={iconClass}><House size={21} strokeWidth={1.8} /></a>
-      <span aria-hidden="true" title="Search" className={iconClass}><Search size={21} strokeWidth={1.8} /></span>
-      <span aria-hidden="true" title="Notifications" className={iconClass}><Bell size={21} strokeWidth={1.8} /></span>
+      <a href={`${import.meta.env.BASE_URL}?page=music`} aria-label="Music" title="Music" className={iconClass}><Music2 size={21} strokeWidth={1.8} /></a>
+      <a href={`${import.meta.env.BASE_URL}?page=games`} aria-label="Games" title="Games" className={iconClass}><Gamepad2 size={21} strokeWidth={1.8} /></a>
       <a href={`${import.meta.env.BASE_URL}?page=about`} aria-label="About me" title="About me" className={iconClass}><UserRound size={21} strokeWidth={1.8} /></a>
-      <span aria-hidden="true" title="Settings" className={iconClass}><Settings size={21} strokeWidth={1.8} /></span>
+      <a href={`${import.meta.env.BASE_URL}?page=friendship`} aria-label="FriendShip" title="FriendShip" className={iconClass}><Handshake size={21} strokeWidth={1.8} /></a>
     </nav>
   )
 }
