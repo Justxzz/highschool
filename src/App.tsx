@@ -2,7 +2,6 @@ import { CinematicFooter } from "@/components/ui/motion-footer"
 import { useState } from "react"
 
 const tracks = [
-  { title: "Blue Hour", artist: "Tonkla's mix", mood: "Chinese", duration: "3:24", color: "from-sky-300/30 via-indigo-400/10 to-transparent" },
   { title: "小孩", artist: "蒋孜怡", mood: "Chinese", duration: "YouTube", youtubeId: "V_8AHsblHg0", color: "from-rose-300/30 via-orange-400/10 to-transparent" },
   { title: "我们俩 (RNB律动版)", artist: "极音阁", mood: "Chinese", duration: "YouTube", youtubeId: "JtyqYjFZi_g", color: "from-amber-300/30 via-rose-400/10 to-transparent" },
   { title: "该死的爱情", artist: "胡66", mood: "Chinese", duration: "YouTube", youtubeId: "RU8C26hIrxQ", color: "from-red-300/30 via-pink-400/10 to-transparent" },
@@ -13,8 +12,6 @@ const tracks = [
   { title: "烂片剧情", artist: "LBI", mood: "Chinese", duration: "YouTube", youtubeId: "n49Zi0fIGlA", color: "from-fuchsia-300/30 via-purple-400/10 to-transparent" },
   { title: "沦陷（Sink Into）", artist: "JuggShots_RADI8", mood: "Chinese", duration: "YouTube", youtubeId: "OPN92RL6tBY", color: "from-sky-300/30 via-violet-400/10 to-transparent" },
   { title: "苦茶子", artist: "Starling8", mood: "Chinese", duration: "YouTube", youtubeId: "FrIbGkDKsH8", color: "from-lime-300/30 via-amber-400/10 to-transparent" },
-  { title: "Midnight Drive", artist: "Tonkla's mix", mood: "Energy", duration: "4:02", color: "from-fuchsia-300/25 via-violet-400/10 to-transparent" },
-  { title: "Soft Focus", artist: "Tonkla's mix", mood: "Focus", duration: "2:58", color: "from-emerald-300/25 via-teal-400/10 to-transparent" },
 ]
 
 function MusicPage() {
