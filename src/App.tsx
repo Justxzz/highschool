@@ -1,5 +1,5 @@
 import { CinematicFooter } from "@/components/ui/motion-footer"
-import { useEffect, useState } from "react"
+import { useState } from "react"
 
 const tracks = [
   { title: "Blue Hour", artist: "Tonkla's mix", mood: "Chill", duration: "3:24", color: "from-sky-300/30 via-indigo-400/10 to-transparent" },
@@ -58,15 +58,12 @@ function MusicPage() {
 }
 
 export function App() {
-  const [hash, setHash] = useState(window.location.hash)
+  const isMusicPage =
+    window.location.pathname.endsWith("/music") ||
+    new URLSearchParams(window.location.search).get("page") === "music" ||
+    window.location.hash.startsWith("#/music")
 
-  useEffect(() => {
-    const handleHashChange = () => setHash(window.location.hash)
-    window.addEventListener("hashchange", handleHashChange)
-    return () => window.removeEventListener("hashchange", handleHashChange)
-  }, [])
-
-  if (window.location.pathname.endsWith("/music") || hash.startsWith("#/music")) {
+  if (isMusicPage) {
     return <MusicPage />
   }
 
