@@ -20,7 +20,7 @@ function MusicPage() {
   const [isPlaying, setIsPlaying] = useState(false)
   const [hasStarted, setHasStarted] = useState(false)
   const playerRef = useRef<HTMLIFrameElement>(null)
-  const categories = ["All", "Chinese", "Focus", "Energy"]
+  const categories = ["All", "Chinese", "Thai", "Energy"]
   const visibleTracks = category === "All" ? tracks : tracks.filter((track) => track.mood === category)
   const chooseTrack = (track: (typeof tracks)[number]) => {
     setActiveTrack(track)
