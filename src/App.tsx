@@ -222,7 +222,7 @@ export function App() {
       <main className="relative z-10 flex min-h-[120vh] flex-col items-center justify-center rounded-b-3xl border-b border-border bg-background px-6 text-center shadow-2xl">
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_center,color-mix(in_oklch,var(--foreground)_5%,transparent),transparent_60%)]" />
         <CanvasText
-          text="NACHAPHON BOONTHONG"
+          text="WELCOME TO MY SPACE"
           fontSize={headlineFontSize}
           fontWeight={700}
           density={2.2}
