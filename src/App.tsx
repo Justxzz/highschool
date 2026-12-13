@@ -265,9 +265,15 @@ function FriendshipPage() {
             axis={56}
             curve={78}
             fade={12}
+            backdrop={
+              <div
+                aria-hidden="true"
+                className="absolute left-1/2 top-[56%] h-[74%] w-[86%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.88)_0%,rgba(255,255,255,0.44)_22%,rgba(255,255,255,0.18)_48%,transparent_74%)] blur-3xl"
+              />
+            }
             className="h-[min(70vh,720px)] min-h-[520px] w-full rounded-[2rem] border border-border/70 bg-background shadow-2xl shadow-black/40 md:rounded-[2.5rem]"
           >
-            <div className="relative z-10 flex h-full flex-col items-center justify-between px-6 py-8 text-center sm:px-10 sm:py-10 md:px-14 md:py-12">
+            <div className="relative z-20 flex h-full flex-col items-center justify-between px-6 py-8 text-center sm:px-10 sm:py-10 md:px-14 md:py-12">
               <div className="pointer-events-none absolute inset-x-0 top-0 h-2/5 bg-gradient-to-b from-background/80 via-background/35 to-transparent" />
               <div className="relative">
                 <p className="mb-3 flex items-center justify-center gap-3 text-[10px] font-bold tracking-[0.32em] text-muted-foreground uppercase sm:text-xs"><span className="h-px w-7 bg-primary/70" />Personal archive · 03<span className="h-px w-7 bg-primary/70" /></p>

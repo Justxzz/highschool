@@ -121,6 +121,8 @@ export type TiltedGridHeroProps = {
   curve?: number;
   /** Width of the fade at each end, as a percentage of the hero's width. @default 12 */
   fade?: number;
+  /** Decorative content placed behind the image band. */
+  backdrop?: React.ReactNode;
   /** Content rendered above the band. */
   children?: React.ReactNode;
   className?: string;
@@ -135,6 +137,7 @@ export function TiltedGridHero({
   axis = 56,
   curve = 80,
   fade = 12,
+  backdrop,
   children,
   className,
   ...props
@@ -226,9 +229,15 @@ export function TiltedGridHero({
     >
       <style>{css}</style>
 
+      {backdrop ? (
+        <div aria-hidden className="pointer-events-none absolute inset-0 z-0">
+          {backdrop}
+        </div>
+      ) : null}
+
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 transition-opacity duration-500"
+        className="pointer-events-none absolute inset-0 z-10 transition-opacity duration-500"
         style={{
           opacity: layout ? 1 : 0,
           // A shared vanishing point on the row's centre line, so the ends
