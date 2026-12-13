@@ -2,6 +2,7 @@ import { CinematicFooter } from "@/components/ui/motion-footer"
 import { useEffect, useRef, useState } from "react"
 import CanvasText from "@/components/ui/canvas-text"
 import Formations, { type FormationCard } from "@/components/ui/gallery-morph"
+import { Bell, House, Search, Settings, UserRound } from "lucide-react"
 
 const tracks = [
   { title: "小孩", artist: "蒋孜怡", mood: "Chinese", duration: "YouTube", youtubeId: "V_8AHsblHg0", color: "from-rose-300/30 via-orange-400/10 to-transparent" },
@@ -35,6 +36,19 @@ const galleryCards: FormationCard[] = tracks.map((track) => ({
   image: `https://img.youtube.com/vi/${track.youtubeId}/hqdefault.jpg`,
 }))
 
+function PageIconBar() {
+  const iconClass = "grid h-10 w-10 place-items-center rounded-full text-foreground/80 transition-colors hover:bg-foreground/[0.08] hover:text-foreground"
+  return (
+    <nav aria-label="Page shortcuts" className="absolute top-6 right-6 z-30 flex h-14 items-center gap-1 rounded-full border border-foreground/10 bg-background/70 px-3 shadow-xl backdrop-blur-xl sm:right-8 sm:top-8 sm:h-16 sm:gap-2 sm:px-4">
+      <a href={import.meta.env.BASE_URL} aria-label="Home" title="Home" className={iconClass}><House size={21} strokeWidth={1.8} /></a>
+      <span aria-hidden="true" title="Search" className={iconClass}><Search size={21} strokeWidth={1.8} /></span>
+      <span aria-hidden="true" title="Notifications" className={iconClass}><Bell size={21} strokeWidth={1.8} /></span>
+      <a href={`${import.meta.env.BASE_URL}?page=about`} aria-label="About me" title="About me" className={iconClass}><UserRound size={21} strokeWidth={1.8} /></a>
+      <span aria-hidden="true" title="Settings" className={iconClass}><Settings size={21} strokeWidth={1.8} /></span>
+    </nav>
+  )
+}
+
 function MusicPage() {
   const [activeTrack, setActiveTrack] = useState(tracks[0])
   const [isPlaying, setIsPlaying] = useState(false)
@@ -67,9 +81,7 @@ function MusicPage() {
 
   return (
     <main className="cinematic-footer-wrapper relative min-h-screen overflow-hidden bg-background text-foreground">
-      <a href={import.meta.env.BASE_URL} className="absolute top-6 right-6 z-20 rounded-full border border-foreground/10 bg-background/70 px-6 py-3 text-sm font-semibold text-foreground backdrop-blur-md transition-colors hover:bg-foreground/10">
-        Home
-      </a>
+      <PageIconBar />
       <div className="pointer-events-none absolute top-[30rem] left-1/2 h-[60vh] w-[80vw] -translate-x-1/2 rounded-[50%] bg-[radial-gradient(circle_at_50%_50%,color-mix(in_oklch,var(--primary)_15%,transparent),color-mix(in_oklch,var(--secondary)_15%,transparent)_40%,transparent_70%)] blur-[80px]" />
       <div className="pointer-events-none absolute inset-0 opacity-70" style={{ backgroundSize: "60px 60px", backgroundImage: "linear-gradient(to right,color-mix(in oklch,var(--foreground) 3%,transparent) 1px,transparent 1px),linear-gradient(to bottom,color-mix(in oklch,var(--foreground) 3%,transparent) 1px,transparent 1px)", maskImage: "linear-gradient(to bottom,transparent,black 20%,black 80%,transparent)" }} />
 
@@ -123,9 +135,7 @@ function MusicPage() {
 function AboutPage() {
   return (
     <main className="cinematic-footer-wrapper relative min-h-screen overflow-hidden bg-background text-foreground">
-      <a href={import.meta.env.BASE_URL} className="absolute top-6 right-6 z-20 rounded-full border border-foreground/10 bg-background/70 px-6 py-3 text-sm font-semibold text-foreground backdrop-blur-md transition-colors hover:bg-foreground/10">
-        Home
-      </a>
+      <PageIconBar />
       <div className="pointer-events-none absolute top-[38rem] left-1/2 h-[60vh] w-[80vw] -translate-x-1/2 rounded-[50%] bg-[radial-gradient(circle_at_50%_50%,color-mix(in_oklch,var(--primary)_15%,transparent),color-mix(in_oklch,var(--secondary)_15%,transparent)_40%,transparent_70%)] blur-[80px]" />
       <div className="pointer-events-none absolute inset-0 opacity-70" style={{ backgroundSize: "60px 60px", backgroundImage: "linear-gradient(to right,color-mix(in oklch,var(--foreground) 3%,transparent) 1px,transparent 1px),linear-gradient(to bottom,color-mix(in oklch,var(--foreground) 3%,transparent) 1px,transparent 1px)", maskImage: "linear-gradient(to bottom,transparent,black 20%,black 80%,transparent)" }} />
 
@@ -180,9 +190,7 @@ function AboutPage() {
 function ThemedBlankPage() {
   return (
     <main className="cinematic-footer-wrapper relative min-h-screen overflow-hidden bg-background text-foreground">
-      <a href={import.meta.env.BASE_URL} className="absolute top-6 right-6 z-20 rounded-full border border-foreground/10 bg-background/70 px-6 py-3 text-sm font-semibold text-foreground backdrop-blur-md transition-colors hover:bg-foreground/10">
-        Home
-      </a>
+      <PageIconBar />
       <div className="pointer-events-none absolute top-1/2 left-1/2 h-[60vh] w-[80vw] -translate-x-1/2 -translate-y-1/2 rounded-[50%] bg-[radial-gradient(circle_at_50%_50%,color-mix(in_oklch,var(--primary)_15%,transparent),color-mix(in_oklch,var(--secondary)_15%,transparent)_40%,transparent_70%)] blur-[80px]" />
       <div className="pointer-events-none absolute inset-0 opacity-70" style={{ backgroundSize: "60px 60px", backgroundImage: "linear-gradient(to right,color-mix(in oklch,var(--foreground) 3%,transparent) 1px,transparent 1px),linear-gradient(to bottom,color-mix(in oklch,var(--foreground) 3%,transparent) 1px,transparent 1px)", maskImage: "linear-gradient(to bottom,transparent,black 20%,black 80%,transparent)" }} />
     </main>
