@@ -120,7 +120,7 @@ function MusicPage() {
   )
 }
 
-function GamesPage() {
+function ThemedBlankPage() {
   return (
     <main className="cinematic-footer-wrapper relative min-h-screen overflow-hidden bg-background text-foreground">
       <a href={import.meta.env.BASE_URL} className="absolute top-6 right-6 z-20 rounded-full border border-foreground/10 bg-background/70 px-6 py-3 text-sm font-semibold text-foreground backdrop-blur-md transition-colors hover:bg-foreground/10">
@@ -143,9 +143,10 @@ export function App() {
     window.location.pathname.endsWith("/music") ||
     new URLSearchParams(window.location.search).get("page") === "music" ||
     window.location.hash.startsWith("#/music")
-  const isGamesPage = new URLSearchParams(window.location.search).get("page") === "games"
+  const page = new URLSearchParams(window.location.search).get("page")
+  const isBlankPage = page === "games" || page === "about" || page === "friendship"
 
-  if (isGamesPage) return <GamesPage />
+  if (isBlankPage) return <ThemedBlankPage />
   if (isMusicPage) {
     return <MusicPage />
   }

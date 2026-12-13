@@ -105,14 +105,14 @@ export function CinematicFooter() {
             <h2 ref={headingRef} className="footer-text-glow mb-12 text-center text-5xl font-black tracking-tighter md:text-8xl">Ready to begin?</h2>
             <div ref={linksRef} className="flex w-full flex-col items-center gap-6">
               <div className="flex w-full flex-wrap justify-center gap-4">
-                <MagneticButton as="a" href="#" aria-label="About me" className="footer-glass-pill group relative flex items-center justify-center gap-4 rounded-full px-10 py-5 text-sm font-bold text-foreground md:text-base">
+                <MagneticButton as="a" href={`${import.meta.env.BASE_URL}?page=about`} aria-label="About me" className="footer-glass-pill group relative flex items-center justify-center gap-4 rounded-full px-10 py-5 text-sm font-bold text-foreground md:text-base">
                   <span aria-hidden="true" className="invisible flex items-center gap-3 whitespace-nowrap"><span className="text-xl"></span>Download iOS</span>
                   <span aria-hidden="true" className="invisible flex items-center gap-3 whitespace-nowrap"><span className="text-xl">▶</span>Download Android</span>
                   <span className="absolute">About me</span>
                 </MagneticButton>
               </div>
               <div className="mt-2 flex w-full flex-wrap justify-center gap-3 md:gap-6">
-                {[{ label: "Music", href: `${import.meta.env.BASE_URL}?page=music` }, { label: "Games", href: `${import.meta.env.BASE_URL}?page=games` }, { label: "FriendShip", href: "#" }].map(({ label, href }) => <MagneticButton key={label} as="a" href={href} className="footer-glass-pill flex w-44 items-center justify-center rounded-full px-6 py-3 text-xs font-medium text-muted-foreground md:text-sm">{label}</MagneticButton>)}
+                {[{ label: "Music", href: `${import.meta.env.BASE_URL}?page=music` }, { label: "Games", href: `${import.meta.env.BASE_URL}?page=games` }, { label: "FriendShip", href: `${import.meta.env.BASE_URL}?page=friendship` }].map(({ label, href }) => <MagneticButton key={label} as="a" href={href} className="footer-glass-pill flex w-44 items-center justify-center rounded-full px-6 py-3 text-xs font-medium text-muted-foreground md:text-sm">{label}</MagneticButton>)}
               </div>
             </div>
           </div>
