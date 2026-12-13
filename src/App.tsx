@@ -1,5 +1,6 @@
 import { CinematicFooter } from "@/components/ui/motion-footer"
-import { useRef, useState } from "react"
+import { useEffect, useRef, useState } from "react"
+import CanvasText from "@/components/ui/canvas-text"
 
 const tracks = [
   { title: "小孩", artist: "蒋孜怡", mood: "Chinese", duration: "YouTube", youtubeId: "V_8AHsblHg0", color: "from-rose-300/30 via-orange-400/10 to-transparent" },
@@ -101,6 +102,12 @@ function MusicPage() {
 }
 
 export function App() {
+  const [headlineFontSize, setHeadlineFontSize] = useState(() => window.innerWidth < 640 ? 26 : window.innerWidth < 768 ? 36 : 48)
+  useEffect(() => {
+    const updateHeadlineSize = () => setHeadlineFontSize(window.innerWidth < 640 ? 26 : window.innerWidth < 768 ? 36 : 48)
+    window.addEventListener("resize", updateHeadlineSize)
+    return () => window.removeEventListener("resize", updateHeadlineSize)
+  }, [])
   const isMusicPage =
     window.location.pathname.endsWith("/music") ||
     new URLSearchParams(window.location.search).get("page") === "music" ||
@@ -114,9 +121,17 @@ export function App() {
     <div className="min-h-screen overflow-x-hidden bg-background text-foreground">
       <main className="relative z-10 flex min-h-[120vh] flex-col items-center justify-center rounded-b-3xl border-b border-border bg-background px-6 text-center shadow-2xl">
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_center,color-mix(in_oklch,var(--foreground)_5%,transparent),transparent_60%)]" />
-        <h1 className="relative mb-8 text-4xl font-light tracking-[0.2em] text-muted-foreground uppercase md:text-5xl">
-          NACHAPHON BOONTHONG
-        </h1>
+        <CanvasText
+          text="NACHAPHON BOONTHONG"
+          fontSize={headlineFontSize}
+          fontWeight={700}
+          density={2.2}
+          scatter={72}
+          loadDuration={0.9}
+          morphDuration={1.5}
+          magnetic={0.28}
+          className="h-[180px] md:h-[220px]"
+        />
         <div className="relative h-32 w-px bg-gradient-to-b from-muted-foreground to-transparent" />
       </main>
       <CinematicFooter />
