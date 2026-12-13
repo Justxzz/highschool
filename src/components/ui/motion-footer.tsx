@@ -93,7 +93,7 @@ export function CinematicFooter() {
   return (
     <>
       <style dangerouslySetInnerHTML={{ __html: STYLES }} />
-      <div ref={wrapperRef} className="relative h-screen w-full" style={{ clipPath: "polygon(0 0,100% 0,100% 100%,0 100%)" }}>
+      <div id="ready-to-begin" ref={wrapperRef} className="relative h-screen w-full" style={{ clipPath: "polygon(0 0,100% 0,100% 100%,0 100%)" }}>
         <footer className="cinematic-footer-wrapper fixed bottom-0 left-0 z-0 flex h-screen w-full flex-col justify-between overflow-hidden bg-background text-foreground">
           <div className="footer-aurora animate-footer-breathe pointer-events-none absolute top-1/2 left-1/2 z-0 h-[60vh] w-[80vw] -translate-x-1/2 -translate-y-1/2 rounded-[50%] blur-[80px]" />
           <div className="footer-bg-grid pointer-events-none absolute inset-0 z-0" />
