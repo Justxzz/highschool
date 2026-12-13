@@ -113,6 +113,15 @@ export function App() {
     new URLSearchParams(window.location.search).get("page") === "music" ||
     window.location.hash.startsWith("#/music")
 
+  useEffect(() => {
+    if (isMusicPage || window.location.hash !== "#ready-to-begin") return
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        document.getElementById("ready-to-begin")?.scrollIntoView({ behavior: "smooth", block: "start" })
+      })
+    })
+  }, [isMusicPage])
+
   if (isMusicPage) {
     return <MusicPage />
   }
