@@ -1,0 +1,79 @@
+import { CinematicFooter } from "@/components/ui/motion-footer"
+import { useState } from "react"
+
+const tracks = [
+  { title: "Blue Hour", artist: "Tonkla's mix", mood: "Chill", duration: "3:24", color: "from-sky-300/30 via-indigo-400/10 to-transparent" },
+  { title: "Midnight Drive", artist: "Tonkla's mix", mood: "Energy", duration: "4:02", color: "from-fuchsia-300/25 via-violet-400/10 to-transparent" },
+  { title: "Soft Focus", artist: "Tonkla's mix", mood: "Focus", duration: "2:58", color: "from-emerald-300/25 via-teal-400/10 to-transparent" },
+]
+
+function MusicPage() {
+  const [category, setCategory] = useState("All")
+  const [activeTrack, setActiveTrack] = useState(tracks[0])
+  const [isPlaying, setIsPlaying] = useState(false)
+  const categories = ["All", "Chill", "Focus", "Energy"]
+  const visibleTracks = category === "All" ? tracks : tracks.filter((track) => track.mood === category)
+
+  return (
+    <main className="cinematic-footer-wrapper relative min-h-screen overflow-hidden bg-background text-foreground">
+      <a href={import.meta.env.BASE_URL} className="absolute top-6 right-6 z-20 rounded-full border border-foreground/10 bg-background/70 px-6 py-3 text-sm font-semibold text-foreground backdrop-blur-md transition-colors hover:bg-foreground/10">
+        Home
+      </a>
+      <div className="pointer-events-none absolute top-[30rem] left-1/2 h-[60vh] w-[80vw] -translate-x-1/2 rounded-[50%] bg-[radial-gradient(circle_at_50%_50%,color-mix(in_oklch,var(--primary)_15%,transparent),color-mix(in_oklch,var(--secondary)_15%,transparent)_40%,transparent_70%)] blur-[80px]" />
+      <div className="pointer-events-none absolute inset-0 opacity-70" style={{ backgroundSize: "60px 60px", backgroundImage: "linear-gradient(to right,color-mix(in oklch,var(--foreground) 3%,transparent) 1px,transparent 1px),linear-gradient(to bottom,color-mix(in oklch,var(--foreground) 3%,transparent) 1px,transparent 1px)", maskImage: "linear-gradient(to bottom,transparent,black 20%,black 80%,transparent)" }} />
+
+      <div className="relative z-10 mx-auto max-w-6xl px-6 pt-28 pb-36 md:px-10">
+        <header className="mb-12 flex flex-col gap-5 md:mb-16 xl:flex-row xl:items-end xl:justify-between">
+          <div>
+            <p className="mb-4 flex items-center gap-3 text-xs font-bold tracking-[0.35em] text-muted-foreground uppercase"><span className="h-px w-8 bg-primary/60" />Personal archive · 01</p>
+            <h1 className="whitespace-nowrap text-4xl leading-[0.9] font-black tracking-[-0.07em] sm:text-5xl md:text-7xl xl:text-8xl">My <span className="text-muted-foreground/50">Soundtrack</span></h1>
+            <p className="mt-5 max-w-lg text-sm leading-6 text-muted-foreground md:text-base">A little space for every song that feels like home.</p>
+          </div>
+          <div className="hidden self-start items-center gap-3 rounded-full border border-border/70 bg-background/50 px-4 py-2 text-xs tracking-widest text-muted-foreground uppercase backdrop-blur-md sm:flex"><span className="h-2 w-2 animate-pulse rounded-full bg-primary" /> Curated by Tonkla</div>
+        </header>
+
+        <section className="grid gap-5 lg:grid-cols-[1.05fr_0.95fr]">
+          <div className="relative min-h-[300px] overflow-hidden rounded-[2rem] border border-border/70 bg-background/60 p-7 shadow-2xl backdrop-blur-xl md:p-10">
+            <div className={`pointer-events-none absolute inset-0 bg-gradient-to-br ${activeTrack.color}`} />
+            <div className="pointer-events-none absolute -right-8 -bottom-24 select-none text-[16rem] leading-none font-black tracking-[-0.1em] text-foreground/[0.035]">♪</div>
+            <div className="relative flex h-full min-h-[245px] flex-col justify-between">
+              <div className="flex items-center justify-between"><span className="rounded-full border border-border/70 bg-background/30 px-3 py-1.5 text-[10px] font-bold tracking-[0.25em] text-muted-foreground uppercase backdrop-blur-md">Featured track</span><span className="text-xs tracking-widest text-muted-foreground">{activeTrack.mood} mood</span></div>
+              <div><p className="mb-2 text-xs font-semibold tracking-[0.25em] text-muted-foreground uppercase">On repeat</p><h2 className="text-4xl font-bold tracking-tight md:text-5xl">{activeTrack.title}</h2><p className="mt-2 text-sm text-muted-foreground">{activeTrack.artist}</p><div className="mt-8 flex items-center gap-4"><button onClick={() => setIsPlaying((playing) => !playing)} aria-label={isPlaying ? "Pause preview" : "Play preview"} className="flex h-12 w-12 items-center justify-center rounded-full bg-foreground text-background transition-transform hover:scale-105">{isPlaying ? "Ⅱ" : "▶"}</button><div className="flex h-8 flex-1 items-center gap-1 opacity-70" aria-hidden="true">{Array.from({ length: 34 }, (_, i) => <span key={i} className="flex-1 rounded-full bg-foreground/70" style={{ height: `${18 + ((i * 17 + 11) % 78)}%` }} />)}</div><span className="text-xs tabular-nums text-muted-foreground">{activeTrack.duration}</span></div></div>
+            </div>
+          </div>
+
+          <div className="rounded-[2rem] border border-border/70 bg-background/45 p-6 backdrop-blur-xl md:p-8">
+            <div className="mb-6 flex items-end justify-between"><div><p className="text-xs font-bold tracking-[0.25em] text-muted-foreground uppercase">The collection</p><h2 className="mt-2 text-2xl font-bold tracking-tight">Songs for every mood</h2></div><span className="text-xs text-muted-foreground">{visibleTracks.length.toString().padStart(2, "0")} tracks</span></div>
+            <div className="mb-6 flex flex-wrap gap-2">{categories.map((item) => <button key={item} onClick={() => setCategory(item)} aria-pressed={category === item} className={`rounded-full border px-4 py-2 text-xs font-semibold transition-colors ${category === item ? "border-foreground bg-foreground text-background" : "border-border/70 bg-background/40 text-muted-foreground hover:text-foreground"}`}>{item}</button>)}</div>
+            <div className="space-y-2">{visibleTracks.map((track) => <button key={track.title} onClick={() => { setActiveTrack(track); setIsPlaying(true) }} className={`group flex w-full items-center gap-4 rounded-2xl border p-3 text-left transition-colors ${activeTrack.title === track.title ? "border-border bg-foreground/[0.06]" : "border-transparent hover:border-border/70 hover:bg-foreground/[0.03]"}`}><span className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-border/50 bg-gradient-to-br ${track.color} text-lg`}>♫</span><span className="min-w-0 flex-1"><span className="block truncate text-sm font-semibold">{track.title}</span><span className="mt-1 block text-xs text-muted-foreground">{track.artist} · {track.mood}</span></span><span className="mr-1 text-xs tabular-nums text-muted-foreground">{track.duration}</span><span className="text-muted-foreground transition-colors group-hover:text-foreground">{activeTrack.title === track.title && isPlaying ? "Ⅱ" : "▶"}</span></button>)}</div>
+          </div>
+        </section>
+
+        <div className="mt-8 flex flex-col justify-between gap-3 border-t border-border/60 pt-5 text-[10px] font-semibold tracking-[0.22em] text-muted-foreground uppercase sm:flex-row"><span>Selected sounds · Tonkla</span><span>Take a moment. Press play.</span></div>
+      </div>
+
+      <div className="fixed right-0 bottom-0 left-0 z-30 px-4 pb-4 md:px-8 md:pb-6"><div className="mx-auto flex max-w-6xl items-center gap-4 rounded-2xl border border-border/70 bg-background/80 px-4 py-3 shadow-2xl backdrop-blur-2xl md:gap-6 md:px-6"><div className={`hidden h-11 w-11 shrink-0 rounded-xl border border-border/50 bg-gradient-to-br sm:block ${activeTrack.color}`} /><div className="min-w-0 flex-1"><p className="truncate text-sm font-semibold">{activeTrack.title}</p><p className="mt-0.5 truncate text-xs text-muted-foreground">{activeTrack.artist}</p></div><div className="flex items-center gap-3"><button aria-label="Previous track" className="hidden text-muted-foreground transition-colors hover:text-foreground sm:block">|◀</button><button onClick={() => setIsPlaying((playing) => !playing)} aria-label={isPlaying ? "Pause" : "Play"} className="flex h-10 w-10 items-center justify-center rounded-full border border-border/70 bg-foreground text-background">{isPlaying ? "Ⅱ" : "▶"}</button><button aria-label="Next track" className="hidden text-muted-foreground transition-colors hover:text-foreground sm:block">▶|</button></div><div className="hidden w-1/3 items-center gap-3 md:flex"><span className="text-[10px] tabular-nums text-muted-foreground">0:42</span><div className="h-1 flex-1 overflow-hidden rounded-full bg-foreground/10"><div className="h-full w-[32%] rounded-full bg-foreground/70" /></div><span className="text-[10px] tabular-nums text-muted-foreground">{activeTrack.duration}</span></div></div></div>
+    </main>
+  )
+}
+
+export function App() {
+  if (window.location.pathname.endsWith("/music") || window.location.hash.startsWith("#/music")) {
+    return <MusicPage />
+  }
+
+  return (
+    <div className="min-h-screen overflow-x-hidden bg-background text-foreground">
+      <main className="relative z-10 flex min-h-[120vh] flex-col items-center justify-center rounded-b-3xl border-b border-border bg-background px-6 text-center shadow-2xl">
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_center,color-mix(in_oklch,var(--foreground)_5%,transparent),transparent_60%)]" />
+        <h1 className="relative mb-8 text-4xl font-light tracking-[0.2em] text-muted-foreground uppercase md:text-5xl">
+          NACHAPHON BOONTHONG
+        </h1>
+        <div className="relative h-32 w-px bg-gradient-to-b from-muted-foreground to-transparent" />
+      </main>
+      <CinematicFooter />
+    </div>
+  )
+}
+
+export default App
