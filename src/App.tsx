@@ -56,7 +56,7 @@ function MusicPage() {
 
   return (
     <main className="cinematic-footer-wrapper relative min-h-screen overflow-hidden bg-background text-foreground">
-      <a href={`${import.meta.env.BASE_URL}#ready-to-begin`} className="absolute top-6 right-6 z-20 rounded-full border border-foreground/10 bg-background/70 px-6 py-3 text-sm font-semibold text-foreground backdrop-blur-md transition-colors hover:bg-foreground/10">
+      <a href={import.meta.env.BASE_URL} className="absolute top-6 right-6 z-20 rounded-full border border-foreground/10 bg-background/70 px-6 py-3 text-sm font-semibold text-foreground backdrop-blur-md transition-colors hover:bg-foreground/10">
         Home
       </a>
       <div className="pointer-events-none absolute top-[30rem] left-1/2 h-[60vh] w-[80vw] -translate-x-1/2 rounded-[50%] bg-[radial-gradient(circle_at_50%_50%,color-mix(in_oklch,var(--primary)_15%,transparent),color-mix(in_oklch,var(--secondary)_15%,transparent)_40%,transparent_70%)] blur-[80px]" />
@@ -112,15 +112,6 @@ export function App() {
     window.location.pathname.endsWith("/music") ||
     new URLSearchParams(window.location.search).get("page") === "music" ||
     window.location.hash.startsWith("#/music")
-
-  useEffect(() => {
-    if (isMusicPage || window.location.hash !== "#ready-to-begin") return
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => {
-        document.getElementById("ready-to-begin")?.scrollIntoView({ behavior: "smooth", block: "start" })
-      })
-    })
-  }, [isMusicPage])
 
   if (isMusicPage) {
     return <MusicPage />
