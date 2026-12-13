@@ -96,7 +96,7 @@ export function CinematicFooter() {
       <div ref={wrapperRef} className="relative h-screen w-full" style={{ clipPath: "polygon(0 0,100% 0,100% 100%,0 100%)" }}>
         <footer className="cinematic-footer-wrapper fixed bottom-0 left-0 z-0 flex h-screen w-full flex-col justify-between overflow-hidden bg-background text-foreground">
           <div className="footer-aurora animate-footer-breathe pointer-events-none absolute top-1/2 left-1/2 z-0 h-[60vh] w-[80vw] -translate-x-1/2 -translate-y-1/2 rounded-[50%] blur-[80px]" />
-          <div className="pointer-events-none absolute bottom-[-24vh] left-1/2 z-0 h-[85vh] w-[90vw] -translate-x-1/2 rounded-[50%] blur-[55px]" style={{ background: "radial-gradient(ellipse at 50% 100%, rgba(0,112,255,0.28) 0%, rgba(0,112,255,0.15) 30%, rgba(0,112,255,0.05) 56%, transparent 76%)" }} />
+          <div className="pointer-events-none absolute bottom-[-12vh] left-1/2 z-0 h-[65vh] w-[72vw] -translate-x-1/2 rounded-[50%] blur-[42px]" style={{ background: "radial-gradient(ellipse at 50% 100%, rgba(255,255,255,0.48) 0%, rgba(255,255,255,0.24) 22%, rgba(255,255,255,0.08) 42%, transparent 62%)" }} />
           <div className="footer-bg-grid pointer-events-none absolute inset-0 z-0" />
           <div ref={giantTextRef} className="footer-giant-bg-text pointer-events-none absolute -bottom-[5vh] left-1/2 z-0 -translate-x-1/2 select-none whitespace-nowrap">TONKLA</div>
           <div className="absolute top-12 left-0 z-10 w-full -rotate-2 scale-110 overflow-hidden border-y border-border/50 bg-background/60 py-4 shadow-2xl backdrop-blur-md">
