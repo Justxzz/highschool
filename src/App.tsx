@@ -146,7 +146,10 @@ function AboutPage() {
               <div className="grid h-16 w-16 place-items-center rounded-2xl border border-foreground/15 bg-gradient-to-br from-foreground/15 to-foreground/[0.02] text-xl font-black tracking-tight text-foreground shadow-xl">NB</div>
               <div><p className="text-[10px] font-bold tracking-[0.25em] text-muted-foreground uppercase">The person behind the page</p><p className="mt-1 text-sm text-muted-foreground">TONKLA</p></div>
             </div>
-            <div className="relative mt-14">
+            <div className="relative mt-8 flex justify-center">
+              <img src={`${import.meta.env.BASE_URL}about-nachaphon.png`} alt="Nachaphon Boonthong" className="aspect-[2/3] w-full max-w-[350px] rounded-2xl border border-border/70 object-cover shadow-2xl" />
+            </div>
+            <div className="relative mt-10">
               <p className="mb-3 text-xs font-semibold tracking-[0.25em] text-muted-foreground uppercase">Name</p>
               <h2 className="text-3xl font-black tracking-tight md:text-5xl">NACHAPHON<br className="sm:hidden" /> BOONTHONG</h2>
               <p className="mt-5 max-w-md text-sm leading-6 text-muted-foreground">This is my personal corner—an archive for music, games, and the people around me.</p>
