@@ -1,5 +1,5 @@
 import { CinematicFooter } from "@/components/ui/motion-footer"
-import { useState } from "react"
+import { useRef, useState } from "react"
 
 const tracks = [
   { title: "小孩", artist: "蒋孜怡", mood: "Chinese", duration: "YouTube", youtubeId: "V_8AHsblHg0", color: "from-rose-300/30 via-orange-400/10 to-transparent" },
@@ -18,8 +18,30 @@ function MusicPage() {
   const [category, setCategory] = useState("All")
   const [activeTrack, setActiveTrack] = useState(tracks[0])
   const [isPlaying, setIsPlaying] = useState(false)
+  const [hasStarted, setHasStarted] = useState(false)
+  const playerRef = useRef<HTMLIFrameElement>(null)
   const categories = ["All", "Chinese", "Focus", "Energy"]
   const visibleTracks = category === "All" ? tracks : tracks.filter((track) => track.mood === category)
+  const chooseTrack = (track: (typeof tracks)[number]) => {
+    setActiveTrack(track)
+    setHasStarted(true)
+    setIsPlaying(true)
+  }
+  const togglePlayback = () => {
+    if (!hasStarted) {
+      setHasStarted(true)
+      setIsPlaying(true)
+      return
+    }
+    const command = isPlaying ? "pauseVideo" : "playVideo"
+    playerRef.current?.contentWindow?.postMessage(JSON.stringify({ event: "command", func: command, args: [] }), "https://www.youtube-nocookie.com")
+    setIsPlaying((playing) => !playing)
+  }
+  const stepTrack = (direction: number) => {
+    const currentIndex = tracks.findIndex((track) => track.title === activeTrack.title)
+    const nextIndex = (currentIndex + direction + tracks.length) % tracks.length
+    chooseTrack(tracks[nextIndex])
+  }
 
   return (
     <main className="cinematic-footer-wrapper relative min-h-screen overflow-hidden bg-background text-foreground">
@@ -40,26 +62,30 @@ function MusicPage() {
         </header>
 
         <section className="grid gap-5 lg:grid-cols-[1.05fr_0.95fr]">
-          <div className="relative min-h-[300px] overflow-hidden rounded-[2rem] border border-border/70 bg-background/60 p-7 shadow-2xl backdrop-blur-xl md:p-10">
+          <div className="relative overflow-hidden rounded-[2rem] border border-border/70 bg-background/60 p-7 shadow-2xl backdrop-blur-xl md:p-10">
             <div className={`pointer-events-none absolute inset-0 bg-gradient-to-br ${activeTrack.color}`} />
             <div className="pointer-events-none absolute -right-8 -bottom-24 select-none text-[16rem] leading-none font-black tracking-[-0.1em] text-foreground/[0.035]">♪</div>
-            <div className="relative flex h-full min-h-[245px] flex-col justify-between">
+            <div className="relative flex flex-col gap-5">
               <div className="flex items-center justify-between"><span className="rounded-full border border-border/70 bg-background/30 px-3 py-1.5 text-[10px] font-bold tracking-[0.25em] text-muted-foreground uppercase backdrop-blur-md">Featured track</span><span className="text-xs tracking-widest text-muted-foreground">{activeTrack.mood} mood</span></div>
-              <div><p className="mb-2 text-xs font-semibold tracking-[0.25em] text-muted-foreground uppercase">On repeat</p><h2 className="text-4xl font-bold tracking-tight md:text-5xl">{activeTrack.title}</h2><p className="mt-2 text-sm text-muted-foreground">{activeTrack.artist}</p><div className="mt-8 flex items-center gap-4"><button onClick={() => { if (activeTrack.youtubeId) window.open(`https://youtu.be/${activeTrack.youtubeId}`, "_blank", "noopener,noreferrer"); setIsPlaying((playing) => !playing) }} aria-label={activeTrack.youtubeId ? "Open song on YouTube" : isPlaying ? "Pause preview" : "Play preview"} className="flex h-12 w-12 items-center justify-center rounded-full bg-foreground text-background transition-transform hover:scale-105">{isPlaying ? "Ⅱ" : "▶"}</button><div className="flex h-8 flex-1 items-center gap-1 opacity-70" aria-hidden="true">{Array.from({ length: 34 }, (_, i) => <span key={i} className="flex-1 rounded-full bg-foreground/70" style={{ height: `${18 + ((i * 17 + 11) % 78)}%` }} />)}</div><span className="text-xs tabular-nums text-muted-foreground">{activeTrack.duration}</span></div></div>
+              <div><p className="mb-2 text-xs font-semibold tracking-[0.25em] text-muted-foreground uppercase">On repeat</p><h2 className="text-3xl font-bold tracking-tight md:text-4xl">{activeTrack.title}</h2><p className="mt-2 text-sm text-muted-foreground">{activeTrack.artist}</p></div>
+              <div className="aspect-video w-full overflow-hidden rounded-2xl border border-border/60 bg-black shadow-xl">
+                {hasStarted ? <iframe key={activeTrack.youtubeId} ref={playerRef} src={`https://www.youtube-nocookie.com/embed/${activeTrack.youtubeId}?autoplay=1&controls=1&rel=0&enablejsapi=1&origin=${encodeURIComponent(window.location.origin)}`} title={`${activeTrack.title} by ${activeTrack.artist}`} className="h-full w-full" allow="autoplay; encrypted-media; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen /> : <button onClick={() => { setHasStarted(true); setIsPlaying(true) }} className="group relative h-full w-full" aria-label={`Play ${activeTrack.title}`}><img src={`https://img.youtube.com/vi/${activeTrack.youtubeId}/hqdefault.jpg`} alt={`${activeTrack.title} cover`} className="h-full w-full object-cover opacity-80 transition-opacity group-hover:opacity-100" /><span className="absolute inset-0 grid place-items-center bg-black/20 text-5xl text-white">▶</span></button>}
+              </div>
+              <p className="text-xs text-muted-foreground">Use the player above to listen here on the site.</p>
             </div>
           </div>
 
           <div className="rounded-[2rem] border border-border/70 bg-background/45 p-6 backdrop-blur-xl md:p-8">
             <div className="mb-6 flex items-end justify-between"><div><p className="text-xs font-bold tracking-[0.25em] text-muted-foreground uppercase">The collection</p><h2 className="mt-2 text-2xl font-bold tracking-tight">Songs for every mood</h2></div><span className="text-xs text-muted-foreground">{visibleTracks.length.toString().padStart(2, "0")} tracks</span></div>
             <div className="mb-6 flex flex-wrap gap-2">{categories.map((item) => <button key={item} onClick={() => setCategory(item)} aria-pressed={category === item} className={`rounded-full border px-4 py-2 text-xs font-semibold transition-colors ${category === item ? "border-foreground bg-foreground text-background" : "border-border/70 bg-background/40 text-muted-foreground hover:text-foreground"}`}>{item}</button>)}</div>
-            <div className="space-y-2">{visibleTracks.map((track) => <button key={track.title} onClick={() => { setActiveTrack(track); setIsPlaying(true); if (track.youtubeId) window.open(`https://youtu.be/${track.youtubeId}`, "_blank", "noopener,noreferrer") }} className={`group flex w-full items-center gap-4 rounded-2xl border p-3 text-left transition-colors ${activeTrack.title === track.title ? "border-border bg-foreground/[0.06]" : "border-transparent hover:border-border/70 hover:bg-foreground/[0.03]"}`}><span className={`flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-border/50 bg-gradient-to-br ${track.color} text-lg`}>{track.youtubeId ? <img src={`https://img.youtube.com/vi/${track.youtubeId}/hqdefault.jpg`} alt={`${track.title} cover`} className="h-full w-full object-cover" loading="lazy" /> : "♫"}</span><span className="min-w-0 flex-1"><span className="block truncate text-sm font-semibold">{track.title}</span><span className="mt-1 block text-xs text-muted-foreground">{track.artist} · {track.mood}</span></span><span className="mr-1 text-xs tabular-nums text-muted-foreground">{track.duration}</span><span className="text-muted-foreground transition-colors group-hover:text-foreground">{activeTrack.title === track.title && isPlaying ? "Ⅱ" : "▶"}</span></button>)}</div>
+            <div className="space-y-2">{visibleTracks.map((track) => <button key={track.title} onClick={() => chooseTrack(track)} className={`group flex w-full items-center gap-4 rounded-2xl border p-3 text-left transition-colors ${activeTrack.title === track.title ? "border-border bg-foreground/[0.06]" : "border-transparent hover:border-border/70 hover:bg-foreground/[0.03]"}`}><span className={`flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-border/50 bg-gradient-to-br ${track.color} text-lg`}>{track.youtubeId ? <img src={`https://img.youtube.com/vi/${track.youtubeId}/hqdefault.jpg`} alt={`${track.title} cover`} className="h-full w-full object-cover" loading="lazy" /> : "♫"}</span><span className="min-w-0 flex-1"><span className="block truncate text-sm font-semibold">{track.title}</span><span className="mt-1 block text-xs text-muted-foreground">{track.artist} · {track.mood}</span></span><span className="mr-1 text-xs tabular-nums text-muted-foreground">{track.duration}</span><span className="text-muted-foreground transition-colors group-hover:text-foreground">{activeTrack.title === track.title && isPlaying ? "Ⅱ" : "▶"}</span></button>)}</div>
           </div>
         </section>
 
         <div className="mt-8 flex flex-col justify-between gap-3 border-t border-border/60 pt-5 text-[10px] font-semibold tracking-[0.22em] text-muted-foreground uppercase sm:flex-row"><span>Selected sounds · Tonkla</span><span>Take a moment. Press play.</span></div>
       </div>
 
-      <div className="fixed right-0 bottom-0 left-0 z-30 px-4 pb-4 md:px-8 md:pb-6"><div className="mx-auto flex max-w-6xl items-center gap-4 rounded-2xl border border-border/70 bg-background/80 px-4 py-3 shadow-2xl backdrop-blur-2xl md:gap-6 md:px-6"><div className={`hidden h-11 w-11 shrink-0 overflow-hidden rounded-xl border border-border/50 bg-gradient-to-br sm:block ${activeTrack.color}`}>{activeTrack.youtubeId && <img src={`https://img.youtube.com/vi/${activeTrack.youtubeId}/hqdefault.jpg`} alt={`${activeTrack.title} cover`} className="h-full w-full object-cover" />}</div><div className="min-w-0 flex-1"><p className="truncate text-sm font-semibold">{activeTrack.title}</p><p className="mt-0.5 truncate text-xs text-muted-foreground">{activeTrack.artist}</p></div><div className="flex items-center gap-3"><button aria-label="Previous track" className="hidden text-muted-foreground transition-colors hover:text-foreground sm:block">|◀</button><button onClick={() => { if (activeTrack.youtubeId) window.open(`https://youtu.be/${activeTrack.youtubeId}`, "_blank", "noopener,noreferrer"); setIsPlaying((playing) => !playing) }} aria-label={isPlaying ? "Pause" : "Play"} className="flex h-10 w-10 items-center justify-center rounded-full border border-border/70 bg-foreground text-background">{isPlaying ? "Ⅱ" : "▶"}</button><button aria-label="Next track" className="hidden text-muted-foreground transition-colors hover:text-foreground sm:block">▶|</button></div><div className="hidden w-1/3 items-center gap-3 md:flex"><span className="text-[10px] tabular-nums text-muted-foreground">0:42</span><div className="h-1 flex-1 overflow-hidden rounded-full bg-foreground/10"><div className="h-full w-[32%] rounded-full bg-foreground/70" /></div><span className="text-[10px] tabular-nums text-muted-foreground">{activeTrack.duration}</span></div></div></div>
+      <div className="fixed right-0 bottom-0 left-0 z-30 px-4 pb-4 md:px-8 md:pb-6"><div className="mx-auto flex max-w-6xl items-center gap-4 rounded-2xl border border-border/70 bg-background/80 px-4 py-3 shadow-2xl backdrop-blur-2xl md:gap-6 md:px-6"><div className={`hidden h-11 w-11 shrink-0 overflow-hidden rounded-xl border border-border/50 bg-gradient-to-br sm:block ${activeTrack.color}`}>{activeTrack.youtubeId && <img src={`https://img.youtube.com/vi/${activeTrack.youtubeId}/hqdefault.jpg`} alt={`${activeTrack.title} cover`} className="h-full w-full object-cover" />}</div><div className="min-w-0 flex-1"><p className="truncate text-sm font-semibold">{activeTrack.title}</p><p className="mt-0.5 truncate text-xs text-muted-foreground">{activeTrack.artist}</p></div><div className="flex items-center gap-3"><button onClick={() => stepTrack(-1)} aria-label="Previous track" className="hidden text-muted-foreground transition-colors hover:text-foreground sm:block">|◀</button><button onClick={togglePlayback} aria-label={isPlaying ? "Pause" : "Play"} className="flex h-10 w-10 items-center justify-center rounded-full border border-border/70 bg-foreground text-background">{isPlaying ? "Ⅱ" : "▶"}</button><button onClick={() => stepTrack(1)} aria-label="Next track" className="hidden text-muted-foreground transition-colors hover:text-foreground sm:block">▶|</button></div><div className="hidden text-xs tracking-widest text-muted-foreground uppercase md:block">On this site</div></div></div>
     </main>
   )
 }
