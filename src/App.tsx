@@ -2,6 +2,7 @@ import { CinematicFooter } from "@/components/ui/motion-footer"
 import { useEffect, useRef, useState } from "react"
 import CanvasText from "@/components/ui/canvas-text"
 import Formations, { type FormationCard } from "@/components/ui/gallery-morph"
+import TiltedGridHero from "@/components/ui/tilted-grid-hero"
 import { Check, Copy, Gamepad2, Handshake, House, Music, UserRound } from "lucide-react"
 
 const tracks = [
@@ -35,6 +36,14 @@ const galleryCards: FormationCard[] = tracks.map((track) => ({
   blurb: `Play ${track.title} by ${track.artist} in the on-page player.`,
   image: `https://img.youtube.com/vi/${track.youtubeId}/hqdefault.jpg`,
 }))
+
+const friendshipImages = [
+  { src: `${import.meta.env.BASE_URL}friends-01.jpg`, alt: "เพื่อนสี่คนถ่ายรูปด้วยกันหน้าอาคารเรียน" },
+  { src: `${import.meta.env.BASE_URL}friends-02.jpg`, alt: "กลุ่มเพื่อนนั่งยองถ่ายรูปที่ลานโรงเรียน" },
+  { src: `${import.meta.env.BASE_URL}friends-03.jpg`, alt: "เพื่อนนั่งพักด้วยกันริมระเบียงโรงเรียน" },
+  { src: `${import.meta.env.BASE_URL}friends-04.jpg`, alt: "ภาพถ่ายหมู่ของเพื่อนร่วมชั้น" },
+  { src: `${import.meta.env.BASE_URL}friends-05.jpg`, alt: "ภาพถ่ายหมู่ท่าทางสนุกสนานของเพื่อนร่วมชั้น" },
+]
 
 function PageIconBar() {
   const iconClass = "grid h-10 w-10 place-items-center rounded-full text-foreground/80 transition-colors hover:bg-foreground/[0.08] hover:text-foreground"
@@ -242,53 +251,33 @@ function FriendshipPage() {
   return (
     <main className="cinematic-footer-wrapper relative min-h-screen overflow-hidden bg-background text-foreground">
       <PageIconBar />
-      <div className="pointer-events-none absolute top-[32rem] left-1/2 h-[65vh] w-[85vw] -translate-x-1/2 rounded-[50%] bg-[radial-gradient(circle_at_50%_50%,color-mix(in_oklch,var(--primary)_16%,transparent),color-mix(in_oklch,var(--secondary)_15%,transparent)_42%,transparent_72%)] blur-[90px]" />
+      <div className="pointer-events-none absolute top-[30rem] left-1/2 h-[70vh] w-[90vw] -translate-x-1/2 rounded-[50%] bg-[radial-gradient(circle_at_50%_50%,color-mix(in_oklch,var(--primary)_18%,transparent),color-mix(in_oklch,var(--secondary)_16%,transparent)_42%,transparent_72%)] blur-[100px]" />
       <div className="pointer-events-none absolute inset-0 opacity-70" style={{ backgroundSize: "60px 60px", backgroundImage: "linear-gradient(to right,color-mix(in oklch,var(--foreground) 3%,transparent) 1px,transparent 1px),linear-gradient(to bottom,color-mix(in oklch,var(--foreground) 3%,transparent) 1px,transparent 1px)", maskImage: "linear-gradient(to bottom,transparent,black 20%,black 80%,transparent)" }} />
 
-      <div className="relative z-10 mx-auto max-w-6xl px-6 pt-28 pb-20 md:px-10">
-        <header className="mb-12 flex flex-col gap-5 sm:mb-16 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <p className="mb-4 flex items-center gap-3 text-xs font-bold tracking-[0.35em] text-muted-foreground uppercase"><span className="h-px w-8 bg-primary/60" />Personal archive · 03</p>
-            <h1 className="music-page-title text-5xl leading-[0.9] sm:text-6xl md:text-8xl">FriendShip</h1>
-            <p className="mt-5 max-w-lg text-sm leading-6 text-muted-foreground md:text-base">A little space for the people and moments that make life brighter.</p>
-          </div>
-          <span className="self-start rounded-full border border-border/70 bg-background/50 px-4 py-2 text-xs tracking-widest text-muted-foreground uppercase backdrop-blur-md">Good company · 03</span>
-        </header>
-
-        <section aria-label="Friendship archive" className="grid gap-5 lg:grid-cols-[1.1fr_0.9fr]">
-          <article className="@container relative flex min-h-[340px] flex-col justify-between overflow-hidden rounded-[2rem] border border-border/70 bg-background/50 p-7 shadow-2xl backdrop-blur-xl md:min-h-[390px] md:p-10">
-            <div className="pointer-events-none absolute -right-8 -bottom-10 select-none text-[min(40cqw,20rem)] leading-none font-black tracking-[-0.1em] text-foreground/[0.035]">US</div>
-            <div className="relative flex items-center gap-4">
-              <span className="grid h-14 w-14 place-items-center rounded-2xl border border-foreground/15 bg-gradient-to-br from-foreground/15 to-foreground/[0.02] text-foreground shadow-xl"><Handshake size={26} strokeWidth={1.7} /></span>
-              <div><p className="text-[10px] font-bold tracking-[0.25em] text-muted-foreground uppercase">The people around me</p><p className="mt-1 text-sm text-muted-foreground">A place for connection</p></div>
+      <div className="relative z-10 mx-auto max-w-7xl px-6 pt-28 pb-20 md:px-10">
+        <section aria-label="Friendship photo memories" className="relative">
+          <TiltedGridHero
+            images={friendshipImages}
+            speed={5}
+            tileHeight={31}
+            aspectRatio={16 / 10}
+            gap={8}
+            axis={56}
+            curve={78}
+            fade={12}
+            className="h-[min(70vh,720px)] min-h-[520px] w-full rounded-[2rem] border border-border/70 bg-background shadow-2xl shadow-black/40 md:rounded-[2.5rem]"
+          >
+            <div className="relative z-10 flex h-full flex-col items-center justify-between px-6 py-8 text-center sm:px-10 sm:py-10 md:px-14 md:py-12">
+              <div className="pointer-events-none absolute inset-x-0 top-0 h-2/5 bg-gradient-to-b from-background/80 via-background/35 to-transparent" />
+              <div className="relative">
+                <p className="mb-3 flex items-center justify-center gap-3 text-[10px] font-bold tracking-[0.32em] text-muted-foreground uppercase sm:text-xs"><span className="h-px w-7 bg-primary/70" />Personal archive · 03<span className="h-px w-7 bg-primary/70" /></p>
+                <h2 className="music-page-title text-balance text-5xl leading-[0.95] sm:text-6xl md:text-8xl">FriendShip</h2>
+              </div>
+              <div className="relative rounded-full border border-border/70 bg-background/65 px-5 py-3 text-center text-[10px] font-semibold tracking-[0.23em] text-muted-foreground uppercase shadow-lg backdrop-blur-xl sm:text-xs">
+                Moments together
+              </div>
             </div>
-            <div className="relative mt-12">
-              <p className="mb-3 text-xs font-semibold tracking-[0.25em] text-muted-foreground uppercase">Better together</p>
-              <h2 className="max-w-lg text-4xl leading-[0.95] font-black tracking-tight sm:text-5xl md:text-6xl">Good people.<br />Good memories.</h2>
-              <p className="mt-5 max-w-md text-sm leading-6 text-muted-foreground md:text-base">A corner of my space for friendship, shared moments, and the little things worth remembering.</p>
-            </div>
-            <div className="relative mt-10 flex items-center justify-between border-t border-border/60 pt-5 text-[10px] font-semibold tracking-[0.22em] text-muted-foreground uppercase">
-              <span>Personal archive · 03</span><span>Made for good company <span className="ml-1 text-foreground">✦</span></span>
-            </div>
-          </article>
-
-          <div className="grid gap-3 sm:grid-cols-3 lg:grid-cols-1">
-            {[
-              { index: "01", title: "People", detail: "The ones who make it matter", symbol: "♡" },
-              { index: "02", title: "Moments", detail: "Little things worth keeping", symbol: "✦" },
-              { index: "03", title: "Memories", detail: "Stories we share together", symbol: "∞" },
-            ].map((item) => (
-              <article key={item.index} className="group relative flex min-h-[112px] items-center gap-4 overflow-hidden rounded-2xl border border-border/60 bg-background/40 p-5 backdrop-blur-xl transition-colors hover:border-foreground/20 hover:bg-foreground/[0.04] md:p-6">
-                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl border border-border/70 bg-background/60 text-2xl text-foreground/80">{item.symbol}</span>
-                <span className="min-w-0 flex-1">
-                  <span className="block text-[10px] font-bold tracking-[0.2em] text-muted-foreground uppercase">Archive · {item.index}</span>
-                  <span className="mt-1 block text-lg font-bold">{item.title}</span>
-                  <span className="mt-1 block text-xs text-muted-foreground">{item.detail}</span>
-                </span>
-                <span className="text-lg text-muted-foreground transition-transform group-hover:translate-x-1 group-hover:text-foreground">↗</span>
-              </article>
-            ))}
-          </div>
+          </TiltedGridHero>
         </section>
       </div>
     </main>
