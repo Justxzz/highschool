@@ -120,6 +120,60 @@ function MusicPage() {
   )
 }
 
+function AboutPage() {
+  return (
+    <main className="cinematic-footer-wrapper relative min-h-screen overflow-hidden bg-background text-foreground">
+      <a href={import.meta.env.BASE_URL} className="absolute top-6 right-6 z-20 rounded-full border border-foreground/10 bg-background/70 px-6 py-3 text-sm font-semibold text-foreground backdrop-blur-md transition-colors hover:bg-foreground/10">
+        Home
+      </a>
+      <div className="pointer-events-none absolute top-[38rem] left-1/2 h-[60vh] w-[80vw] -translate-x-1/2 rounded-[50%] bg-[radial-gradient(circle_at_50%_50%,color-mix(in_oklch,var(--primary)_15%,transparent),color-mix(in_oklch,var(--secondary)_15%,transparent)_40%,transparent_70%)] blur-[80px]" />
+      <div className="pointer-events-none absolute inset-0 opacity-70" style={{ backgroundSize: "60px 60px", backgroundImage: "linear-gradient(to right,color-mix(in oklch,var(--foreground) 3%,transparent) 1px,transparent 1px),linear-gradient(to bottom,color-mix(in oklch,var(--foreground) 3%,transparent) 1px,transparent 1px)", maskImage: "linear-gradient(to bottom,transparent,black 20%,black 80%,transparent)" }} />
+
+      <div className="relative z-10 mx-auto max-w-6xl px-6 pt-28 pb-20 md:px-10">
+        <header className="mb-12 flex flex-col gap-5 sm:mb-16 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p className="mb-4 flex items-center gap-3 text-xs font-bold tracking-[0.35em] text-muted-foreground uppercase"><span className="h-px w-8 bg-primary/60" />Personal archive · 00</p>
+            <h1 className="music-page-title text-5xl leading-[0.9] sm:text-6xl md:text-8xl">About me</h1>
+            <p className="mt-5 max-w-lg text-sm leading-6 text-muted-foreground md:text-base">A little space for the person behind this archive.</p>
+          </div>
+          <span className="self-start rounded-full border border-border/70 bg-background/50 px-4 py-2 text-xs tracking-widest text-muted-foreground uppercase backdrop-blur-md">Profile · 00</span>
+        </header>
+
+        <section className="grid gap-5 lg:grid-cols-[1.05fr_0.95fr]">
+          <article className="relative flex min-h-[360px] flex-col justify-between overflow-hidden rounded-[2rem] border border-border/70 bg-background/55 p-7 shadow-2xl backdrop-blur-xl md:p-10">
+            <div className="pointer-events-none absolute -right-3 -bottom-14 select-none text-[14rem] leading-none font-black tracking-[-0.1em] text-foreground/[0.035] md:text-[18rem]">TONKLA</div>
+            <div className="relative flex items-center gap-4">
+              <div className="grid h-16 w-16 place-items-center rounded-2xl border border-foreground/15 bg-gradient-to-br from-foreground/15 to-foreground/[0.02] text-xl font-black tracking-tight text-foreground shadow-xl">NB</div>
+              <div><p className="text-[10px] font-bold tracking-[0.25em] text-muted-foreground uppercase">The person behind the page</p><p className="mt-1 text-sm text-muted-foreground">TONKLA</p></div>
+            </div>
+            <div className="relative mt-14">
+              <p className="mb-3 text-xs font-semibold tracking-[0.25em] text-muted-foreground uppercase">Name</p>
+              <h2 className="text-3xl font-black tracking-tight md:text-5xl">NACHAPHON<br className="sm:hidden" /> BOONTHONG</h2>
+              <p className="mt-5 max-w-md text-sm leading-6 text-muted-foreground">This is my personal corner—an archive for music, games, and the people around me.</p>
+            </div>
+            <span className="relative mt-10 text-[10px] font-semibold tracking-[0.25em] text-muted-foreground uppercase">Personal archive · 00</span>
+          </article>
+
+          <nav aria-label="Explore the archive" className="flex flex-col gap-3 rounded-[2rem] border border-border/70 bg-background/40 p-5 backdrop-blur-xl md:p-7">
+            <p className="mb-2 px-2 text-xs font-bold tracking-[0.25em] text-muted-foreground uppercase">Explore my space</p>
+            {[
+              { index: "01", label: "Music", note: "Songs for every mood", href: `${import.meta.env.BASE_URL}?page=music`, icon: "♫" },
+              { index: "02", label: "Games", note: "A space for games", href: `${import.meta.env.BASE_URL}?page=games`, icon: "✦" },
+              { index: "03", label: "FriendShip", note: "For the people around me", href: `${import.meta.env.BASE_URL}?page=friendship`, icon: "♡" },
+            ].map((item) => (
+              <a key={item.index} href={item.href} className="group flex flex-1 items-center gap-4 rounded-2xl border border-border/50 bg-background/35 p-5 transition-all hover:border-foreground/20 hover:bg-foreground/[0.04]">
+                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl border border-border/70 bg-background/60 text-xl text-muted-foreground transition-colors group-hover:text-foreground">{item.icon}</span>
+                <span className="min-w-0 flex-1"><span className="block text-[10px] font-bold tracking-[0.2em] text-muted-foreground uppercase">Archive · {item.index}</span><span className="mt-1 block text-lg font-bold">{item.label}</span><span className="mt-1 block text-xs text-muted-foreground">{item.note}</span></span>
+                <span className="text-lg text-muted-foreground transition-transform group-hover:translate-x-1 group-hover:text-foreground">↗</span>
+              </a>
+            ))}
+          </nav>
+        </section>
+      </div>
+    </main>
+  )
+}
+
 function ThemedBlankPage() {
   return (
     <main className="cinematic-footer-wrapper relative min-h-screen overflow-hidden bg-background text-foreground">
@@ -144,8 +198,9 @@ export function App() {
     new URLSearchParams(window.location.search).get("page") === "music" ||
     window.location.hash.startsWith("#/music")
   const page = new URLSearchParams(window.location.search).get("page")
-  const isBlankPage = page === "games" || page === "about" || page === "friendship"
+  const isBlankPage = page === "games" || page === "friendship"
 
+  if (page === "about") return <AboutPage />
   if (isBlankPage) return <ThemedBlankPage />
   if (isMusicPage) {
     return <MusicPage />
