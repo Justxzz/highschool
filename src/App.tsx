@@ -68,7 +68,7 @@ function MusicPage() {
             <h1 className="music-page-title whitespace-nowrap text-4xl leading-[0.9] sm:text-5xl md:text-7xl xl:text-8xl">My Soundtrack</h1>
             <p className="mt-5 max-w-lg text-sm leading-6 text-muted-foreground md:text-base">A little space for every song that feels like home.</p>
           </div>
-          <div className="hidden self-start items-center gap-3 rounded-full border border-border/70 bg-background/50 px-4 py-2 text-xs tracking-widest text-muted-foreground uppercase backdrop-blur-md sm:flex"><span className="h-2 w-2 animate-pulse rounded-full bg-primary" /> Curated by Tonkla</div>
+          <div className="hidden self-start items-center gap-3 rounded-full border border-border/70 bg-background/50 px-4 py-2 text-xs tracking-widest text-muted-foreground uppercase backdrop-blur-md sm:flex"><span className="h-2 w-2 animate-pulse rounded-full bg-primary" /> MY PLAYLISTS</div>
         </header>
 
         <section className="grid gap-5 lg:grid-cols-[1.05fr_0.95fr]">
