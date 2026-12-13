@@ -26,7 +26,7 @@ function MusicPage() {
         <header className="mb-12 flex flex-col gap-5 md:mb-16 xl:flex-row xl:items-end xl:justify-between">
           <div>
             <p className="mb-4 flex items-center gap-3 text-xs font-bold tracking-[0.35em] text-muted-foreground uppercase"><span className="h-px w-8 bg-primary/60" />Personal archive · 01</p>
-            <h1 className="whitespace-nowrap text-4xl leading-[0.9] font-black tracking-[-0.07em] sm:text-5xl md:text-7xl xl:text-8xl">My <span className="text-muted-foreground/50">Soundtrack</span></h1>
+            <h1 className="music-page-title whitespace-nowrap text-4xl leading-[0.9] sm:text-5xl md:text-7xl xl:text-8xl">My Soundtrack</h1>
             <p className="mt-5 max-w-lg text-sm leading-6 text-muted-foreground md:text-base">A little space for every song that feels like home.</p>
           </div>
           <div className="hidden self-start items-center gap-3 rounded-full border border-border/70 bg-background/50 px-4 py-2 text-xs tracking-widest text-muted-foreground uppercase backdrop-blur-md sm:flex"><span className="h-2 w-2 animate-pulse rounded-full bg-primary" /> Curated by Tonkla</div>
