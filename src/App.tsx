@@ -2,7 +2,7 @@ import { CinematicFooter } from "@/components/ui/motion-footer"
 import { useState } from "react"
 
 const tracks = [
-  { title: "Blue Hour", artist: "Tonkla's mix", mood: "Chill", duration: "3:24", color: "from-sky-300/30 via-indigo-400/10 to-transparent" },
+  { title: "Blue Hour", artist: "Tonkla's mix", mood: "Chinese", duration: "3:24", color: "from-sky-300/30 via-indigo-400/10 to-transparent" },
   { title: "Midnight Drive", artist: "Tonkla's mix", mood: "Energy", duration: "4:02", color: "from-fuchsia-300/25 via-violet-400/10 to-transparent" },
   { title: "Soft Focus", artist: "Tonkla's mix", mood: "Focus", duration: "2:58", color: "from-emerald-300/25 via-teal-400/10 to-transparent" },
 ]
@@ -11,7 +11,7 @@ function MusicPage() {
   const [category, setCategory] = useState("All")
   const [activeTrack, setActiveTrack] = useState(tracks[0])
   const [isPlaying, setIsPlaying] = useState(false)
-  const categories = ["All", "Chill", "Focus", "Energy"]
+  const categories = ["All", "Chinese", "Focus", "Energy"]
   const visibleTracks = category === "All" ? tracks : tracks.filter((track) => track.mood === category)
 
   return (
