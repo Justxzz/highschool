@@ -112,7 +112,7 @@ export function CinematicFooter() {
                 </MagneticButton>
               </div>
               <div className="mt-2 flex w-full flex-wrap justify-center gap-3 md:gap-6">
-                {[{ label: "Music", href: `${import.meta.env.BASE_URL}?page=music` }, { label: "Games", href: "#" }, { label: "FriendShip", href: "#" }].map(({ label, href }) => <MagneticButton key={label} as="a" href={href} className="footer-glass-pill flex w-44 items-center justify-center rounded-full px-6 py-3 text-xs font-medium text-muted-foreground md:text-sm">{label}</MagneticButton>)}
+                {[{ label: "Music", href: `${import.meta.env.BASE_URL}?page=music` }, { label: "Games", href: `${import.meta.env.BASE_URL}?page=games` }, { label: "FriendShip", href: "#" }].map(({ label, href }) => <MagneticButton key={label} as="a" href={href} className="footer-glass-pill flex w-44 items-center justify-center rounded-full px-6 py-3 text-xs font-medium text-muted-foreground md:text-sm">{label}</MagneticButton>)}
               </div>
             </div>
           </div>

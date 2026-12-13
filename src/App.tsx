@@ -120,6 +120,18 @@ function MusicPage() {
   )
 }
 
+function GamesPage() {
+  return (
+    <main className="cinematic-footer-wrapper relative min-h-screen overflow-hidden bg-background text-foreground">
+      <a href={import.meta.env.BASE_URL} className="absolute top-6 right-6 z-20 rounded-full border border-foreground/10 bg-background/70 px-6 py-3 text-sm font-semibold text-foreground backdrop-blur-md transition-colors hover:bg-foreground/10">
+        Home
+      </a>
+      <div className="pointer-events-none absolute top-1/2 left-1/2 h-[60vh] w-[80vw] -translate-x-1/2 -translate-y-1/2 rounded-[50%] bg-[radial-gradient(circle_at_50%_50%,color-mix(in_oklch,var(--primary)_15%,transparent),color-mix(in_oklch,var(--secondary)_15%,transparent)_40%,transparent_70%)] blur-[80px]" />
+      <div className="pointer-events-none absolute inset-0 opacity-70" style={{ backgroundSize: "60px 60px", backgroundImage: "linear-gradient(to right,color-mix(in oklch,var(--foreground) 3%,transparent) 1px,transparent 1px),linear-gradient(to bottom,color-mix(in oklch,var(--foreground) 3%,transparent) 1px,transparent 1px)", maskImage: "linear-gradient(to bottom,transparent,black 20%,black 80%,transparent)" }} />
+    </main>
+  )
+}
+
 export function App() {
   const [headlineFontSize, setHeadlineFontSize] = useState(() => window.innerWidth < 640 ? 26 : window.innerWidth < 768 ? 36 : 48)
   useEffect(() => {
@@ -131,7 +143,9 @@ export function App() {
     window.location.pathname.endsWith("/music") ||
     new URLSearchParams(window.location.search).get("page") === "music" ||
     window.location.hash.startsWith("#/music")
+  const isGamesPage = new URLSearchParams(window.location.search).get("page") === "games"
 
+  if (isGamesPage) return <GamesPage />
   if (isMusicPage) {
     return <MusicPage />
   }
