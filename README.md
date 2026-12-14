@@ -1,4 +1,4 @@
-# Tonkla — Personal Site
+# Project1
 
 A React, TypeScript, Vite, Tailwind CSS, and shadcn/ui site with a cinematic footer and a themed Music page.
 
