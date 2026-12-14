@@ -102,7 +102,7 @@ export function CinematicFooter() {
             <div className="animate-footer-scroll-marquee flex w-max text-xs font-bold tracking-[0.3em] text-muted-foreground uppercase md:text-sm"><MarqueeItem /><MarqueeItem /></div>
           </div>
           <div className="relative z-10 mx-auto mt-20 flex w-full max-w-5xl flex-1 flex-col items-center justify-center px-6">
-            <div ref={linksRef} className="flex w-full flex-col items-center gap-6">
+            <h2 className="footer-text-glow mb-12 text-center text-5xl font-black tracking-tighter md:text-8xl">Ready to begin?</h2><div ref={linksRef} className="flex w-full flex-col items-center gap-6">
               <div className="flex w-full flex-wrap justify-center gap-4">
                 <MagneticButton as="a" href={`${import.meta.env.BASE_URL}?page=about`} aria-label="About me" className="footer-glass-pill group relative flex items-center justify-center gap-4 rounded-full px-10 py-5 text-sm font-bold text-foreground md:text-base">
                   <span aria-hidden="true" className="invisible flex items-center gap-3 whitespace-nowrap"><span className="text-xl">๏ฃฟ</span>Download iOS</span>
