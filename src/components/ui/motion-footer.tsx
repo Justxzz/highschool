@@ -67,25 +67,24 @@ MagneticButton.displayName = "MagneticButton"
 
 const MarqueeItem = () => (
   <div className="flex items-center space-x-12 px-6">
-    <span>NACHAPHON BOONTHONG</span><span className="text-primary/60">✦</span>
-    <span>NACHAPHON BOONTHONG</span><span className="text-secondary/60">✦</span>
-    <span>NACHAPHON BOONTHONG</span><span className="text-primary/60">✦</span>
-    <span>NACHAPHON BOONTHONG</span><span className="text-secondary/60">✦</span>
-    <span>NACHAPHON BOONTHONG</span><span className="text-primary/60">✦</span>
+    <span>NACHAPHON BOONTHONG</span><span className="text-primary/60">โฆ</span>
+    <span>NACHAPHON BOONTHONG</span><span className="text-secondary/60">โฆ</span>
+    <span>NACHAPHON BOONTHONG</span><span className="text-primary/60">โฆ</span>
+    <span>NACHAPHON BOONTHONG</span><span className="text-secondary/60">โฆ</span>
+    <span>NACHAPHON BOONTHONG</span><span className="text-primary/60">โฆ</span>
   </div>
 )
 
 export function CinematicFooter() {
   const wrapperRef = useRef<HTMLDivElement>(null)
   const giantTextRef = useRef<HTMLDivElement>(null)
-  const headingRef = useRef<HTMLHeadingElement>(null)
   const linksRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     if (!wrapperRef.current) return
     const ctx = gsap.context(() => {
       gsap.fromTo(giantTextRef.current, { y: "10vh", scale: 0.8, opacity: 0 }, { y: "0vh", scale: 1, opacity: 1, ease: "power1.out", scrollTrigger: { trigger: wrapperRef.current, start: "top 80%", end: "bottom bottom", scrub: 1 } })
-      gsap.fromTo([headingRef.current, linksRef.current], { y: 50, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.15, ease: "power3.out", scrollTrigger: { trigger: wrapperRef.current, start: "top 40%", end: "bottom bottom", scrub: 1 } })
+      gsap.fromTo(linksRef.current, { y: 50, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.15, ease: "power3.out", scrollTrigger: { trigger: wrapperRef.current, start: "top 40%", end: "bottom bottom", scrub: 1 } })
     }, wrapperRef)
     return () => ctx.revert()
   }, [])
@@ -103,12 +102,11 @@ export function CinematicFooter() {
             <div className="animate-footer-scroll-marquee flex w-max text-xs font-bold tracking-[0.3em] text-muted-foreground uppercase md:text-sm"><MarqueeItem /><MarqueeItem /></div>
           </div>
           <div className="relative z-10 mx-auto mt-20 flex w-full max-w-5xl flex-1 flex-col items-center justify-center px-6">
-            <h2 ref={headingRef} className="footer-text-glow mb-12 text-center text-5xl font-black tracking-tighter md:text-8xl">Ready to begin?</h2>
             <div ref={linksRef} className="flex w-full flex-col items-center gap-6">
               <div className="flex w-full flex-wrap justify-center gap-4">
                 <MagneticButton as="a" href={`${import.meta.env.BASE_URL}?page=about`} aria-label="About me" className="footer-glass-pill group relative flex items-center justify-center gap-4 rounded-full px-10 py-5 text-sm font-bold text-foreground md:text-base">
-                  <span aria-hidden="true" className="invisible flex items-center gap-3 whitespace-nowrap"><span className="text-xl"></span>Download iOS</span>
-                  <span aria-hidden="true" className="invisible flex items-center gap-3 whitespace-nowrap"><span className="text-xl">▶</span>Download Android</span>
+                  <span aria-hidden="true" className="invisible flex items-center gap-3 whitespace-nowrap"><span className="text-xl">๏ฃฟ</span>Download iOS</span>
+                  <span aria-hidden="true" className="invisible flex items-center gap-3 whitespace-nowrap"><span className="text-xl">โ–ถ</span>Download Android</span>
                   <span className="absolute">About me</span>
                 </MagneticButton>
               </div>
@@ -118,7 +116,6 @@ export function CinematicFooter() {
             </div>
           </div>
           <div className="relative z-20 flex w-full flex-col items-center justify-between gap-6 px-6 pb-8 md:flex-row md:px-12">
-            <div className="order-2 text-[10px] font-semibold tracking-widest text-muted-foreground uppercase md:order-1 md:text-xs">606 | 18</div>
             <div className="footer-glass-pill order-1 flex cursor-default items-center gap-2 rounded-full border-border/50 px-6 py-3 md:order-3"><span className="text-[10px] font-bold tracking-widest text-muted-foreground uppercase md:text-xs">Made by Me</span></div>
             <MagneticButton as="button" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} aria-label="Back to top" className="footer-glass-pill group order-3 flex h-12 w-12 items-center justify-center rounded-full text-muted-foreground hover:text-foreground md:order-2"><svg className="h-5 w-5 transition-transform duration-300 group-hover:-translate-y-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 10l7-7m0 0l7 7m-7-7v18" /></svg></MagneticButton>
           </div>
@@ -127,3 +124,4 @@ export function CinematicFooter() {
     </>
   )
 }
+
