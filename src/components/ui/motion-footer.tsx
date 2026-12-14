@@ -67,11 +67,11 @@ MagneticButton.displayName = "MagneticButton"
 
 const MarqueeItem = () => (
   <div className="flex items-center space-x-12 px-6">
-    <span>NACHAPHON BOONTHONG</span><span className="text-primary/60">โฆ</span>
-    <span>NACHAPHON BOONTHONG</span><span className="text-secondary/60">โฆ</span>
-    <span>NACHAPHON BOONTHONG</span><span className="text-primary/60">โฆ</span>
-    <span>NACHAPHON BOONTHONG</span><span className="text-secondary/60">โฆ</span>
-    <span>NACHAPHON BOONTHONG</span><span className="text-primary/60">โฆ</span>
+    <span>NACHAPHON BOONTHONG</span><span className="text-primary/60">✦</span>
+    <span>NACHAPHON BOONTHONG</span><span className="text-secondary/60">✦</span>
+    <span>NACHAPHON BOONTHONG</span><span className="text-primary/60">✦</span>
+    <span>NACHAPHON BOONTHONG</span><span className="text-secondary/60">✦</span>
+    <span>NACHAPHON BOONTHONG</span><span className="text-primary/60">✦</span>
   </div>
 )
 
